@@ -1,0 +1,43 @@
+    <p>Ada idea untuk website? Hubungi kami untuk berbincang.</p>
+  </div>
+
+  <div class="contact-box">
+    <h3>WebPro Studio</h3>
+    <p>Klik butang di bawah untuk menghubungi kami melalui WhatsApp.</p>
+
+    <a class="btn" id="contactBtn" href="#">
+      Hubungi Melalui WhatsApp
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 WebPro Studio. Hak cipta terpelihara.</p>
+  <p>Website Design & Portfolio</p>
+</footer>
+
+<a class="whatsapp" id="floatBtn" href="#">WhatsApp</a>
+
+<script>
+/* GANTIKAN NOMBOR INI DENGAN NOMBOR WHATSAPP ANDA
+   Gunakan format negara tanpa tanda + atau sengkang.
+   Contoh format Malaysia: 60123456789
+*/
+const NOMBOR_WA = "60123456789";
+
+const mesej = encodeURIComponent(
+  "Hai WebPro Studio! Saya berminat untuk mendapatkan website."
+);
+
+
+const pautanWA =
+  "https://wa.me/" + NOMBOR_WA + "60163619962" + mesej;
+
+document.getElementById("contactBtn").href = pautanWA;
+document.getElementById("floatBtn").href = pautanWA;
+</script>
+
+</body>
+</html>
