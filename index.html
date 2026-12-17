@@ -1,13 +1,445 @@
-    <p>Ada idea untuk website? Hubungi kami untuk berbincang.</p>
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WebPro Studio | Website Profesional</title>
+<meta name="description" content="WebPro Studio menyediakan reka bentuk website bisnes dan portfolio yang moden dan responsif.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #142b4b;
+  background: #ffffff;
+  line-height: 1.6;
+}
+
+header {
+  background: #ffffff;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.logo {
+  color: #1264d8;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+}
+
+nav a {
+  color: #142b4b;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #1264d8;
+}
+
+.hero {
+  padding: 75px 7%;
+  background: linear-gradient(135deg,#eaf3ff,#ffffff);
+  text-align: center;
+}
+
+.hero small {
+  color: #1264d8;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  line-height: 1.2;
+  margin: 18px auto;
+  max-width: 750px;
+}
+
+.hero h1 span {
+  color: #1264d8;
+}
+
+.hero p {
+  color: #64748b;
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: #1264d8;
+  color: white;
+  padding: 13px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 5px;
+}
+
+.btn:hover {
+  background: #084cae;
+}
+
+.btn-outline {
+  background: white;
+  color: #1264d8;
+  border: 1px solid #1264d8;
+}
+
+.hero-image {
+  max-width: 650px;
+  width: 100%;
+  margin-top: 35px;
+  border-radius: 15px;
+}
+
+section {
+  padding: 70px 7%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.section-title p {
+  color: #64748b;
+}
+
+.services {
+  background: #f2f7ff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 13px;
+  border: 1px solid #e2eaf5;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  color: #1264d8;
+}
+
+.card p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.icon {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.portfolio-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.portfolio-card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.portfolio-info {
+  padding: 20px;
+}
+
+.about {
+  background: #f2f7ff;
+  text-align: center;
+}
+
+.about-content {
+  max-width: 750px;
+  margin: auto;
+}
+
+.about-content p {
+  color: #64748b;
+  margin-bottom: 15px;
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact-box {
+  max-width: 650px;
+  margin: auto;
+  padding: 35px 20px;
+  border-radius: 15px;
+  background: #eaf3ff;
+}
+
+.contact-box p {
+  color: #64748b;
+  margin: 12px 0;
+}
+
+footer {
+  background: #102a4c;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.whatsapp {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  background: #20bd65;
+  color: white;
+  text-decoration: none;
+  padding: 13px 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+@media(max-width:750px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 55px 7%;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 55px 7%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WebPro Studio.</div>
+
+  <nav>
+    <a href="#utama">Utama</a>
+    <a href="#servis">Servis</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#hubungi">Hubungi</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="utama">
+
+  <small>WEB DESIGN & DIGITAL SOLUTIONS</small>
+
+  <h1>
+    Bina Website <span>Profesional</span>
+    Untuk Bisnes Anda.
+  </h1>
+
+  <p>
+    WebPro Studio membantu anda membina kehadiran
+    digital melalui website moden, kemas dan mesra telefon.
+  </p>
+
+  <a href="#hubungi" class="btn">Dapatkan Website</a>
+  <a href="#portfolio" class="btn btn-outline">Lihat Portfolio</a>
+
+  <br>
+
+  <img
+    class="hero-image"
+    src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900"
+    alt="Paparan reka bentuk website"
+  >
+
+</section>
+
+<section class="services" id="servis">
+
+  <div class="section-title">
+    <h2>Servis Kami</h2>
+    <p>Penyelesaian website untuk bisnes anda.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h3>Website Bisnes</h3>
+      <p>
+        Website untuk memperkenalkan syarikat,
+        produk dan perkhidmatan anda.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🛍️</div>
+      <h3>Kedai Online</h3>
+      <p>
+        Paparkan produk dan maklumat pembelian
+        dalam satu laman web.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💼</div>
+      <h3>Website Portfolio</h3>
+      <p>
+        Paparkan hasil kerja, kemahiran
+        dan maklumat profesional anda.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="portfolio">
+
+  <div class="section-title">
+    <h2>Portfolio Projek</h2>
+    <p>Contoh konsep reka bentuk website.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card portfolio-card">
+      <img
+        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"
+        alt="Konsep website bisnes"
+      >
+      <div class="portfolio-info">
+        <h3>Website Bisnes</h3>
+        <p>Contoh konsep laman perniagaan.</p>
+      </div>
+    </div>
+
+    <div class="card portfolio-card">
+      <img
+        src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800"
+        alt="Konsep kedai online"
+      >
+      <div class="portfolio-info">
+        <h3>Kedai Online</h3>
+        <p>Contoh konsep paparan produk.</p>
+      </div>
+    </div>
+
+    <div class="card portfolio-card">
+      <img
+        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800"
+        alt="Konsep portfolio"
+      >
+      <div class="portfolio-info">
+        <h3>Portfolio Kreatif</h3>
+        <p>Contoh konsep portfolio digital.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="tentang">
+
+  <div class="about-content">
+
+    <div class="section-title">
+      <h2>Tentang WebPro Studio</h2>
+    </div>
+
+    <p>
+      WebPro Studio ialah jenama reka bentuk website
+      yang memberi tumpuan kepada reka bentuk moden,
+      susun atur kemas dan pengalaman pengguna.
+    </p>
+
+    <p>
+      Kami ingin membantu pelanggan memperkenalkan
+      perniagaan mereka melalui laman web.
+    </p>
+
+  </div>
+</section>
+
+<section class="contact" id="hubungi">
+
+  <div class="section-title">
+    <h2>Mari Bina Website Anda</h2>
+    <p>Ada idea untuk website? Hubungi kami.</p>
   </div>
 
   <div class="contact-box">
-    <h3>WebPro Studio</h3>
-    <p>Klik butang di bawah untuk menghubungi kami melalui WhatsApp.</p>
 
-    <a class="btn" id="contactBtn" href="#">
+    <h3>WebPro Studio</h3>
+
+    <p>
+      Klik butang di bawah untuk berbincang
+      tentang projek website anda.
+    </p>
+
+    <a
+      class="btn"
+      href="https://wa.me/60123456789?text=Hai%20WebPro%20Studio"
+      target="_blank"
+      rel="noopener"
+    >
       Hubungi Melalui WhatsApp
     </a>
+
   </div>
 </section>
 
@@ -18,25 +450,14 @@
   <p>Website Design & Portfolio</p>
 </footer>
 
-<a class="whatsapp" id="floatBtn" href="#">WhatsApp</a>
-
-<script>
-/* GANTIKAN NOMBOR INI DENGAN NOMBOR WHATSAPP ANDA
-   Gunakan format negara tanpa tanda + atau sengkang.
-   Contoh format Malaysia: 60123456789
-*/
-const NOMBOR_WA = "60123456789";
-
-const mesej = encodeURIComponent(
-  "Hai WebPro Studio! Saya berminat untuk mendapatkan website."
-);
-
-const pautanWA =
-  "https://wa.me/" + NOMBOR_WA + "60163619962" + mesej;
-
-document.getElementById("contactBtn").href = pautanWA;
-document.getElementById("floatBtn").href = pautanWA;
-</script>
+<a
+  class="whatsapp"
+  href="https://wa.me/60123456789?text=Hai%20WebPro%20Studio"
+  target="_blank"
+  rel="noopener"
+>
+  WhatsApp
+</a>
 
 </body>
 </html>
