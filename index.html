@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>mia itey</title>
+<title>Lock Door Animation</title>
 <style>
   * {
     margin: 0;
@@ -12,97 +12,209 @@
   }
 
   body {
-    background-color: #000;
-    min-height: 100vh;
+    background: #000;
+    height: 100vh;
     display: flex;
-    flex-direction: column;
-    align-items: center;
     justify-content: center;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    padding: 20px;
-  }
-
-  /* Gambar di atas */
-  .gambar {
-    width: 100%;
-    max-width: 400px;
-    border-radius: 16px;
+    align-items: center;
     overflow: hidden;
-    box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+    font-family: 'Segoe UI', sans-serif;
   }
 
-  .gambar img {
+  /* Butang bulat */
+  .lock-btn {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff4d4d, #cc0000);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.6), 0 0 80px rgba(255, 0, 0, 0.3);
+    transition: all 0.4s ease;
+    position: relative;
+    z-index: 10;
+  }
+
+  .lock-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 60px rgba(255, 0, 0, 0.9), 0 0 120px rgba(255, 0, 0, 0.5);
+  }
+
+  .lock-btn.unlocked {
+    background: radial-gradient(circle at 35% 35%, #4dff88, #00cc44);
+    box-shadow: 0 0 40px rgba(0, 255, 100, 0.7), 0 0 80px rgba(0, 255, 100, 0.4);
+    animation: pulseGreen 1.5s infinite;
+  }
+
+  @keyframes pulseGreen {
+    0%, 100% { box-shadow: 0 0 40px rgba(0, 255, 100, 0.7), 0 0 80px rgba(0, 255, 100, 0.4); }
+    50% { box-shadow: 0 0 60px rgba(0, 255, 100, 1), 0 0 120px rgba(0, 255, 100, 0.6); }
+  }
+
+  /* Ikon lock SVG */
+  .lock-icon {
+    width: 60px;
+    height: 60px;
+    transition: all 0.3s ease;
+  }
+
+  .lock-btn.unlocked .lock-icon {
+    transform: rotate(-10deg);
+  }
+
+  /* Pintu */
+  .door-container {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
-    display: block;
-    border-radius: 16px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    z-index: 5;
   }
 
-  /* Tulisan "mia itey" warna-warni */
-  .mia {
-    margin-top: 30px;
-    font-size: 4rem;
-    font-weight: 900;
-    letter-spacing: 6px;
-    text-transform: lowercase;
+  .door-container.open {
+    opacity: 1;
+  }
+
+  .door-frame {
+    width: 300px;
+    height: 420px;
+    background: #1a1a1a;
+    border: 8px solid #333;
+    border-radius: 8px;
+    position: relative;
+    perspective: 1200px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+    overflow: hidden;
+  }
+
+  /* Bahagian dalam pintu (msg) */
+  .door-inside {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0a0a0a, #1f1f1f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
     text-align: center;
-    background: linear-gradient(
-      90deg,
-      #ff0000,
-      #ff8000,
-      #ffff00,
-      #00ff00,
-      #00ffff,
-      #0080ff,
-      #8000ff,
-      #ff00ff,
-      #ff0000
-    );
-    background-size: 300% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: warna 4s linear infinite;
+    z-index: 1;
   }
 
-  @keyframes warna {
-    0%   { background-position: 0% 50%; }
-    100% { background-position: 300% 50%; }
+  .door-inside p {
+    color: #00ff88;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.6;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.8), 0 0 20px rgba(0, 255, 136, 0.4);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.6s ease 0.8s;
   }
 
-  /* Developed by piji */
-  .footer {
-    margin-top: 40px;
-    color: #888;
-    font-size: 0.9rem;
-    letter-spacing: 2px;
+  .door-container.open .door-inside p {
+    opacity: 1;
+    transform: scale(1);
   }
 
-  .footer span {
-    color: #fff;
-    font-weight: 600;
+  /* Daun pintu */
+  .door {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #5a3a1a, #3a2410);
+    border: 4px solid #2a1a08;
+    transform-origin: left center;
+    transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
-  /* Responsif untuk skrin kecil */
-  @media (max-width: 480px) {
-    .mia {
-      font-size: 2.8rem;
-      letter-spacing: 4px;
-    }
+  .door::before {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 70%;
+    border: 3px solid #2a1a08;
+    border-radius: 4px;
+    top: 15%;
+    left: 20%;
+  }
+
+  .door-knob {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffd700, #b8860b);
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+    z-index: 3;
+  }
+
+  .door-container.open .door {
+    transform: rotateY(-110deg);
   }
 </style>
 </head>
 <body>
 
-  <!-- Gambar -->
-  <div class="gambar">
-    <img src="https://i.imgur.com/W8t5FqM.jpeg" alt="gambar">
+  <!-- Butang bulat lock -->
+  <button class="lock-btn" id="lockBtn" aria-label="Buka kunci">
+    <svg class="lock-icon" id="lockIcon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Badan lock -->
+      <rect id="lockBody" x="4" y="11" width="16" height="10" rx="2" fill="#fff" stroke="none"/>
+      <!-- Shackle (berubah bila unlock) -->
+      <path id="lockShackle" d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#fff" stroke-width="2" fill="none"/>
+    </svg>
+  </button>
+
+  <!-- Pintu -->
+  <div class="door-container" id="doorContainer">
+    <div class="door-frame">
+      <div class="door-inside">
+        <p>Website Testing<br>Created By Mia</p>
+      </div>
+      <div class="door">
+        <div class="door-knob"></div>
+      </div>
+    </div>
   </div>
 
-  <!-- Tulisan mia itey warna-warni -->
-  <h1 class="mia">mia itey</h1>
+<script>
+  const lockBtn = document.getElementById('lockBtn');
+  const lockShackle = document.getElementById('lockShackle');
+  const doorContainer = document.getElementById('doorContainer');
+  let unlocked = false;
 
-  <!-- Footer -->
-  <p class="footer">developed by <span>piji</span></p>
+  lockBtn.addEventListener('click', () => {
+    if (unlocked) return;
+    unlocked = true;
+
+    // Tukar warna butang ke hijau
+    lockBtn.classList.add('unlocked');
+
+    // Ubah shackle lock jadi terbuka
+    lockShackle.setAttribute('d', 'M8 11V7a4 4 0 0 1 7.5-2');
+
+    // Buka pintu
+    setTimeout(() => {
+      doorContainer.classList.add('open');
+    }, 400);
+  });
+</script>
 
 </body>
-</html>
+     </html>
