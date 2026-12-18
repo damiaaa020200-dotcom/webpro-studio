@@ -1,7 +1,114 @@
-<div class="logo">Sweet Cake Bakery.</div><h1>
-  Kek sedap<span>Untuk setiap</span>
-  Sambutan anda.
-</h1><img
-  src="kek-coklat.jpg"
-  alt=" kek coklat"
-><img src="kek-coklat.jpg" alt="Kek coklat">
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XAVIE iPhone 18 Pro Max</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone" id="phone">
+
+  <div class="status">
+    <span id="time">9:41</span>
+    <span>▮▮▮ Wi-Fi ▰</span>
+  </div>
+
+  <div class="island"></div>
+
+  <!-- LOCK SCREEN -->
+  <div class="lock" id="lock">
+    <div class="lockicon">🔒</div>
+    <div class="clock" id="clock">9:41</div>
+    <div class="date" id="date"></div>
+    <div class="unlock">⌃<br>Slide ke atas untuk buka</div>
+  </div>
+
+  <!-- PASSWORD -->
+  <div class="password" id="password">
+    <h2>Masukkan Kod Laluan</h2>
+    <p>Unlock iPhone anda</p>
+
+    <div class="dots">
+      <i class="dot"></i>
+      <i class="dot"></i>
+      <i class="dot"></i>
+      <i class="dot"></i>
+    </div>
+
+    <div class="keypad" id="keypad"></div>
+    <div class="error" id="error"></div>
+  </div>
+
+  <!-- HOME SCREEN -->
+  <div class="home" id="home">
+
+    <div class="widget">
+      <small>XAVIE • IPHONE 18 PRO MAX</small>
+      <h1 id="hometime">9:41</h1>
+      <small>Selamat datang ✨</small>
+    </div>
+
+    <div class="apps">
+
+      <button class="app" onclick="openApp('WhatsApp')">
+        <div class="icon wa">☎</div>WhatsApp
+      </button>
+
+      <button class="app" onclick="openApp('YouTube')">
+        <div class="icon yt">▶</div>YouTube
+      </button>
+
+      <button class="app" onclick="openApp('TikTok')">
+        <div class="icon tt">♪</div>TikTok
+      </button>
+
+      <button class="app" onclick="openApp('Instagram')">
+        <div class="icon ig">◎</div>Instagram
+      </button>
+
+      <button class="app" onclick="openApp('Safari')">
+        <div class="icon sa">🧭</div>Safari
+      </button>
+
+      <button class="app" onclick="openApp('Photos')">
+        <div class="icon ph">🌈</div>Photos
+      </button>
+
+      <button class="app" onclick="openApp('Settings')">
+        <div class="icon st">⚙</div>Settings
+      </button>
+
+      <button class="app" onclick="openApp('Camera')">
+        <div class="icon ca">📷</div>Camera
+      </button>
+
+    </div>
+
+    <div class="dock">
+      <div class="icon wa" onclick="openApp('WhatsApp')">☎</div>
+      <div class="icon sa" onclick="openApp('Safari')">🧭</div>
+      <div class="icon phoneicon" onclick="openApp('Phone')">📞</div>
+      <div class="icon ph" onclick="openApp('Messages')">✉️</div>
+    </div>
+
+  </div>
+
+  <!-- APPLICATION SCREEN -->
+  <div class="appscreen" id="appscreen">
+    <div class="topbar">
+      <button onclick="goHome()">‹ Home</button>
+      <span id="apptitle"></span>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+
+  <div class="homebar" onclick="goHome()"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
